@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+  <title>HerMoodBloom</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>HerMoodBloom <span aria-hidden="true">✿</span></h1>
+    <p>Your cycle and your moods, in one private place.</p>
+  </header>
+
+  <main>
+    <p id="storage-warning" class="warning" role="alert" hidden>This browser could not save your data. It will be lost when you close the page.</p>
+
+    <section id="onboarding" class="card" hidden>
+      <h2>Let's get started</h2>
+      <p>Your entries stay in this browser. Nothing is sent to a server.</p>
+      <form id="onboarding-form">
+        <label>First day of your last period <input type="date" id="ob-start" required></label>
+        <label>Usual cycle length, in days <input type="number" id="ob-cycle" min="15" max="60" value="28" required></label>
+        <label>Usual period length, in days <input type="number" id="ob-period" min="1" max="14" value="5" required></label>
+        <p class="hint">Not sure? Keep 28 and 5.</p>
+        <label class="check"><input type="checkbox" id="ob-adult" required> I am 18 or older</label>
+        <p class="error" id="ob-error" role="alert"></p>
+        <button type="submit">Start tracking</button>
+      </form>
+    </section>
+
+    <div id="app" hidden>
+      <section class="card today">
+        <h2>Today</h2>
+        <p id="phase" class="phase"></p>
+        <p id="cycle-day"></p>
+        <p id="next-period"></p>
+        <p id="fertile"></p>
+        <p id="notes-estimate" class="hint"></p>
+        <p id="fertile-warning" class="hint">Estimates only. Do not use them as contraception or medical advice.</p>
+        <p id="doctor-note" class="warning" hidden>Some of your recent cycles or periods are outside the usual range. Consider speaking to a doctor.</p>
+      </section>
+
+      <section class="card">
+        <h2>Calendar</h2>
+        <div class="month-nav">
+          <button type="button" id="prev-month" class="secondary" aria-label="Previous month">‹</button>
+          <strong id="month-title" aria-live="polite"></strong>
+          <button type="button" id="next-month" class="secondary" aria-label="Next month">›</button>
+        </div>
+        <div id="calendar" class="calendar"></div>
+        <p class="legend"><span>● Period</span><span>○ Predicted period</span><span id="legend-fertile">✿ Fertile (estimate)</span><span>♡ Logged</span></p>
+      </section>
+
+      <section class="card">
+        <h2>Log mood and symptoms</h2>
+        <form id="log-form">
+          <label>Date <input type="date" id="log-date" required></label>
+          <fieldset><legend>Mood</legend><div id="moods" class="chips"></div></fieldset>
+          <label>Intensity: <output id="intensity-out">3</output> of 5 <input type="range" id="intensity" min="1" max="5" value="3"></label>
+          <fieldset><legend>Symptoms</legend><div id="symptoms" class="chips"></div></fieldset>
+          <label>Flow <select id="flow"><option value="">None</option><option>Light</option><option>Medium</option><option>Heavy</option></select></label>
+          <label>Hours of sleep <input type="number" id="sleep" min="0" max="24" step="0.5"></label>
+          <label>Note <textarea id="note" rows="2" maxlength="500"></textarea></label>
+          <button type="submit">Save entry</button>
+          <p id="log-status" role="status"></p>
+        </form>
+        <ul id="day-entries" class="list"></ul>
+        <p class="hint">Mood feeling heavy or hard to cope with? Please talk to someone you trust or a doctor. <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">Find a helpline</a>.</p>
+      </section>
+
+      <section class="card">
+        <h2>Periods</h2>
+        <form id="period-form">
+          <label>Start date <input type="date" id="period-start" required></label>
+          <label>End date (leave empty if ongoing) <input type="date" id="period-end"></label>
+          <p class="error" id="period-error" role="alert"></p>
+          <button type="submit">Save period</button>
+        </form>
+        <p class="hint">To change an end date, enter the same start date again. Skip a cycle if you forgot to log a period in it.</p>
+        <ul id="period-list" class="list"></ul>
+      </section>
+
+      <section class="card">
+        <h2>Settings and data</h2>
+        <label class="check"><input type="checkbox" id="hide-fertility"> Hide fertile window and ovulation</label>
+        <div class="buttons">
+          <button type="button" id="export" class="secondary">Download my data (CSV)</button>
+          <button type="button" id="delete" class="danger">Delete all my data</button>
+        </div>
+      </section>
+    </div>
+  </main>
+  <script src="logic.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

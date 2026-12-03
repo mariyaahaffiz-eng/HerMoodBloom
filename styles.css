@@ -1,46 +1,91 @@
-:root { --bg:#fff6f8; --card:#fff; --ink:#3b2430; --muted:#76586a; --rose:#b0305c; --soft:#fbe0e9; --leaf:#e3f2e6; --line:#efd3dd; }
-* { box-sizing: border-box; }
-[hidden] { display: none !important; }
-body { margin:0; background:var(--bg); color:var(--ink); font:16px/1.5 system-ui, sans-serif; }
-header { text-align:center; padding:24px 16px 0; }
-h1 { margin:0; color:var(--rose); font-family:Georgia, serif; }
-h2 { margin-top:0; font-size:1.15rem; }
-main { max-width:560px; margin:0 auto; padding:16px; }
-.card { background:var(--card); border:1px solid var(--line); border-radius:16px; padding:20px; margin-bottom:16px; }
-.today p { margin:4px 0; }
-.phase { font-size:1.4rem; font-weight:600; color:var(--rose); }
-label { display:block; margin-bottom:12px; }
+:root {
+  --bg:#f6edf7; --card:#fff; --ink:#35193e; --muted:#6d5775; --line:#e8d8ea;
+  --berry:#b81f63; --soft:#fbdbe8;
+  --menstrual:#d6336c; --follicular:#8cbf9b; --ovulation:#f2a03d; --luteal:#a48ad4;
+  --serif:'Iowan Old Style', 'Palatino Linotype', Palatino, Georgia, serif;
+}
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+body { margin:0; min-height:100vh; background:var(--bg); color:var(--ink); font:16px/1.5 ui-rounded, 'SF Pro Rounded', system-ui, sans-serif; }
+header { max-width:480px; margin:0 auto; padding:20px 20px 0; }
+header p { margin:0; font-size:.9rem; color:var(--muted); }
+h1, h2 { font-family:var(--serif); }
+h1 { margin:0; font-size:1.7rem; color:var(--berry); }
+h2 { margin:0 0 16px; font-size:1.35rem; }
+main { max-width:480px; margin:0 auto; padding:16px 16px 100px; }
+.card { background:var(--card); border-radius:24px; padding:20px; margin:0 0 16px; }
+
+.today { text-align:center; }
+.bloom { position:relative; width:min(100%, 340px); margin:0 auto; }
+.bloom svg { display:block; width:100%; height:auto; }
+.petal { opacity:.85; stroke:var(--bg); stroke-width:1.5; }
+.petal.menstrual { fill:var(--menstrual); }
+.petal.follicular { fill:var(--follicular); }
+.petal.ovulation { fill:var(--ovulation); }
+.petal.luteal { fill:var(--luteal); }
+.petal.unknown { fill:#d5c5d9; }
+.petal.is-today { opacity:1; stroke:var(--ink); stroke-width:3; }
+.bloom-centre { position:absolute; inset:27%; display:flex; align-items:center; justify-content:center; background:var(--card); border-radius:50%; }
+#cycle-day small { display:block; color:var(--muted); }
+#cycle-day strong { display:block; font:600 4rem/1 var(--serif); }
+.phase { font:600 1.5rem/1.3 var(--serif); margin:8px 0 4px; }
+.next { margin:0 0 12px; }
+#fertile { margin-top:16px; text-align:left; border-left:6px solid var(--ovulation); }
+
+.legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.85rem; color:var(--muted); }
+.key { justify-content:center; }
+.key span::before { content:''; display:inline-block; width:8px; height:14px; margin-right:6px; border-radius:50%; vertical-align:-2px; }
+.k-menstrual::before { background:var(--menstrual); }
+.k-follicular::before { background:var(--follicular); }
+.k-ovulation::before { background:var(--ovulation); }
+.k-luteal::before { background:var(--luteal); }
+
+label { display:block; margin-bottom:14px; }
 input, select, textarea { font:inherit; color:inherit; }
-input[type=date], input[type=number], select, textarea { display:block; width:100%; min-height:44px; padding:8px; border:1px solid var(--line); border-radius:8px; background:var(--card); }
-input[type=range] { width:100%; min-height:44px; accent-color:var(--rose); }
-.check { display:flex; gap:8px; align-items:center; min-height:44px; }
-fieldset { border:0; padding:0; margin:0 0 12px; }
+input[type=date], input[type=number], select, textarea { display:block; width:100%; min-height:48px; margin-top:4px; padding:10px 14px; border:1px solid var(--line); border-radius:14px; background:#fcf8fc; }
+input[type=range] { width:100%; min-height:44px; accent-color:var(--berry); }
+input[type=checkbox] { accent-color:var(--berry); width:18px; height:18px; }
+.check { display:flex; gap:10px; align-items:center; min-height:44px; }
+fieldset { border:0; padding:0; margin:0 0 16px; }
+legend { margin-bottom:8px; padding:0; }
 .chips { display:flex; flex-wrap:wrap; gap:8px; }
 .chips label { margin:0; position:relative; }
 .chips input { position:absolute; opacity:0; }
-.chips span { display:flex; align-items:center; min-height:44px; padding:0 14px; border:1px solid var(--line); border-radius:999px; cursor:pointer; }
-.chips input:checked + span { background:var(--rose); border-color:var(--rose); color:#fff; }
+.chips span { display:flex; align-items:center; gap:6px; min-height:44px; padding:0 14px; border:2px solid transparent; border-radius:999px; background:var(--bg); cursor:pointer; }
+.chips i { font-style:normal; font-size:1.2rem; }
+.chips input:checked + span { background:var(--soft); border-color:var(--berry); font-weight:600; }
 .chips input:focus-visible + span { outline:3px solid var(--ink); }
-button { font:inherit; min-height:44px; padding:8px 18px; border:1px solid var(--rose); border-radius:999px; background:var(--rose); color:#fff; cursor:pointer; }
-button.secondary { background:transparent; color:var(--rose); }
+
+button { font:inherit; font-weight:600; min-height:48px; padding:8px 20px; border:2px solid var(--berry); border-radius:999px; background:var(--berry); color:#fff; cursor:pointer; }
+button:focus-visible, a:focus-visible { outline:3px solid var(--ink); outline-offset:2px; }
+button.wide, form > button { width:100%; }
+button.secondary { background:transparent; color:var(--berry); }
 button.danger { background:transparent; color:#a11212; border-color:#a11212; }
-button.small { padding:4px 12px; font-size:.85rem; }
+button.small { min-height:44px; padding:4px 14px; border-width:1px; font-size:.85rem; }
 .buttons { display:flex; flex-wrap:wrap; gap:8px; }
-.month-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; }
+
+.month-nav { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; }
+.month-nav button { width:48px; padding:0; font-size:1.3rem; }
 .calendar { display:grid; grid-template-columns:repeat(7, minmax(0, 1fr)); gap:4px; text-align:center; }
 .dow { font-size:.8rem; color:var(--muted); }
-button.day { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0; min-width:0; border-radius:10px; background:transparent; color:var(--ink); border:1px solid transparent; line-height:1.2; }
+button.day { display:flex; flex-direction:column; align-items:center; justify-content:center; min-width:0; padding:0; border:2px solid transparent; border-radius:50% 50% 50% 50% / 40% 40% 60% 60%; background:transparent; color:var(--ink); font-weight:400; line-height:1.2; }
 button.day small { min-height:1.2em; font-size:.7rem; }
 button.day.period { background:var(--soft); }
-button.day.predicted { border:1px dashed var(--rose); }
-button.day.fertile { background:var(--leaf); }
-button.day.now { border:2px solid var(--ink); }
+button.day.predicted { border:2px dashed var(--menstrual); }
+button.day.fertile { background:#fdebd0; }
+button.day.now { border:2px solid var(--ink); font-weight:700; }
 button.day:disabled { cursor:default; color:var(--muted); }
-.legend { display:flex; flex-wrap:wrap; gap:12px; font-size:.85rem; color:var(--muted); }
+
 .list { list-style:none; padding:0; }
-.list li { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:8px 0; border-top:1px solid var(--line); }
+.list li { display:flex; flex-wrap:wrap; gap:8px; align-items:center; padding:10px 0; border-top:1px solid var(--line); }
 .list li span { flex:1 1 200px; }
+
+.tabs { position:fixed; left:0; right:0; bottom:0; display:flex; justify-content:center; padding:6px 8px calc(6px + env(safe-area-inset-bottom)); background:var(--card); border-top:1px solid var(--line); }
+.tabs button { flex:1; max-width:120px; display:flex; flex-direction:column; align-items:center; gap:2px; padding:4px; border:0; border-radius:16px; background:transparent; color:var(--muted); font-size:.78rem; }
+.tabs button span { font-size:1.25rem; }
+.tabs button[aria-current] { background:var(--soft); color:var(--ink); }
+
 .hint { font-size:.85rem; color:var(--muted); }
 .error { color:#a11212; margin:0 0 8px; }
-.warning { background:#fff1cc; border-radius:8px; padding:10px; }
-a { color:var(--rose); }
+.warning { background:#fff1cc; border-radius:14px; padding:12px; text-align:left; }
+a { color:var(--berry); }

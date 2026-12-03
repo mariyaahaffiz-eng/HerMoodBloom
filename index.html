@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6edf7">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'">
   <title>HerMoodBloom</title>
   <link rel="stylesheet" href="styles.css">
@@ -31,18 +32,22 @@
     </section>
 
     <div id="app" hidden>
-      <section class="card today">
-        <h2>Today</h2>
+      <section class="today" data-view="today">
+        <div class="bloom">
+          <svg id="bloom" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
+          <div class="bloom-centre"><span id="cycle-day"></span></div>
+        </div>
         <p id="phase" class="phase"></p>
-        <p id="cycle-day"></p>
-        <p id="next-period"></p>
-        <p id="fertile"></p>
+        <p id="next-period" class="next"></p>
+        <p class="legend key"><span class="k-menstrual">Period</span><span class="k-follicular">Follicular</span><span class="k-ovulation" id="key-ovulation">Ovulation</span><span class="k-luteal">Luteal</span></p>
+        <button type="button" class="wide" data-go="log">Log how you feel</button>
+        <p id="fertile" class="card"></p>
         <p id="notes-estimate" class="hint"></p>
         <p id="fertile-warning" class="hint">Estimates only. Do not use them as contraception or medical advice.</p>
         <p id="doctor-note" class="warning" hidden>Some of your recent cycles or periods are outside the usual range. Consider speaking to a doctor.</p>
       </section>
 
-      <section class="card">
+      <section class="card" data-view="calendar">
         <h2>Calendar</h2>
         <div class="month-nav">
           <button type="button" id="prev-month" class="secondary" aria-label="Previous month">‹</button>
@@ -53,7 +58,7 @@
         <p class="legend"><span>● Period</span><span>○ Predicted period</span><span id="legend-fertile">✿ Fertile (estimate)</span><span>♡ Logged</span></p>
       </section>
 
-      <section class="card">
+      <section class="card" data-view="log">
         <h2>Log mood and symptoms</h2>
         <form id="log-form">
           <label>Date <input type="date" id="log-date" required></label>
@@ -70,7 +75,7 @@
         <p class="hint">Mood feeling heavy or hard to cope with? Please talk to someone you trust or a doctor. <a href="https://findahelpline.com" target="_blank" rel="noopener noreferrer">Find a helpline</a>.</p>
       </section>
 
-      <section class="card">
+      <section class="card" data-view="periods">
         <h2>Periods</h2>
         <form id="period-form">
           <label>Start date <input type="date" id="period-start" required></label>
@@ -82,7 +87,7 @@
         <ul id="period-list" class="list"></ul>
       </section>
 
-      <section class="card">
+      <section class="card" data-view="periods">
         <h2>Settings and data</h2>
         <label class="check"><input type="checkbox" id="hide-fertility"> Hide fertile window and ovulation</label>
         <div class="buttons">
@@ -90,6 +95,12 @@
           <button type="button" id="delete" class="danger">Delete all my data</button>
         </div>
       </section>
+      <nav class="tabs" aria-label="Sections">
+        <button type="button" data-go="today"><span aria-hidden="true">🌸</span>Today</button>
+        <button type="button" data-go="calendar"><span aria-hidden="true">🗓️</span>Calendar</button>
+        <button type="button" data-go="log"><span aria-hidden="true">✍️</span>Log</button>
+        <button type="button" data-go="periods"><span aria-hidden="true">🩸</span>Periods</button>
+      </nav>
     </div>
   </main>
   <script src="logic.js"></script>
